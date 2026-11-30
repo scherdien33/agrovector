@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Agrovector - Despacho de Importación en Factura",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Accounting/Accounting",
     "summary": "Muestra el número de despacho de importación del lote en las líneas de factura.",
     "description": """
@@ -26,7 +26,7 @@ Hecho para DS Partners / Agrovector S.R.L. — módulo específico del cliente.
 """,
     "author": "DS Partners",
     "license": "LGPL-3",
-    "depends": ["account", "sale", "purchase", "stock", "stock_account", "l10n_ar_stock"],
+    "depends": ["account", "sale", "purchase", "stock", "sale_stock", "stock_account", "l10n_ar_stock"],
     "data": [
         "views/account_move_views.xml",
         "views/report_invoice.xml",
