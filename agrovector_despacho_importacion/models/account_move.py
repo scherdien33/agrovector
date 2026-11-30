@@ -2,6 +2,28 @@
 from odoo import api, fields, models
 
 
+class AccountMove(models.Model):
+    _inherit = "account.move"
+
+    def _get_invoiced_lot_values(self):
+        """Agrega 'dispatch_number' a cada línea de la tabla de lotes/series
+        que se imprime en la factura (PDF / vista previa / portal).
+
+        `sale_stock` ya deja el 'lot_id' en cada entrada justamente para que
+        las localizaciones/custom agreguen campos propios acá (ver el
+        comentario en odoo/addons/sale_stock/models/account_move.py).
+        """
+        res = super()._get_invoiced_lot_values()
+        lot_ids = {line["lot_id"] for line in res if line.get("lot_id")}
+        if not lot_ids:
+            return res
+        lots = self.env["stock.lot"].sudo().browse(lot_ids)
+        dispatch_by_lot = {lot.id: lot.dispatch_number for lot in lots}
+        for line in res:
+            line["dispatch_number"] = dispatch_by_lot.get(line.get("lot_id")) or ""
+        return res
+
+
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
