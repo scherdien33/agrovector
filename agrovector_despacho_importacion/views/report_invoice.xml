@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Agrega la columna "Despacho de Importación" a la tabla de
+         lotes/series que stock_account imprime en el cuerpo de la
+         factura (PDF, vista previa y portal del cliente). -->
+    <template id="report_invoice_document_despacho_importacion"
+              inherit_id="stock_account.stock_account_report_invoice_document">
+        <xpath expr="//table[@name='invoice_snln_table']/thead/tr/th[last()]" position="after">
+            <th><span>Despacho de Importación</span></th>
+        </xpath>
+        <xpath expr="//table[@name='invoice_snln_table']/tbody/tr/td[last()]" position="after">
+            <td>
+                <t t-esc="snln_line.get('dispatch_number')"/>
+            </td>
+        </xpath>
+    </template>
+</odoo>
