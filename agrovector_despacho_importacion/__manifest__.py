@@ -18,13 +18,18 @@ No es un campo exigido por el sistema (no se guarda en base, es calculado al
 vuelo): si hay más de un lote con despacho distinto en la misma línea, se
 muestran todos separados por coma.
 
+Además agrega la columna "Despacho de Importación" a la tabla de lotes/series
+que se imprime en el cuerpo de la factura (PDF, vista previa y portal del
+cliente), extendiendo account.move._get_invoiced_lot_values() de sale_stock.
+
 Hecho para DS Partners / Agrovector S.R.L. — módulo específico del cliente.
 """,
     "author": "DS Partners",
     "license": "LGPL-3",
-    "depends": ["account", "sale", "purchase", "stock", "l10n_ar_stock"],
+    "depends": ["account", "sale", "purchase", "stock", "stock_account", "l10n_ar_stock"],
     "data": [
         "views/account_move_views.xml",
+        "views/report_invoice.xml",
     ],
     "installable": True,
     "application": False,
